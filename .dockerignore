@@ -27,3 +27,4 @@ intel
 *.diff
 deploy.sh
 docker-compose*.yml
+docker-compose*.yaml

@@ -15,7 +15,7 @@ Menjalankan seluruh stack XTUROSIRIS:
 1. Push repo ini ke GitHub / GitLab / Gitea Anda.
 2. Di Coolify: **Projects → + New Resource → Public/Private Repository**.
 3. Pilih **Build Pack**: **Docker Compose**.
-4. **Docker Compose Location**: `/docker-compose.yml`.
+4. **Docker Compose Location**: `/docker-compose.yaml`.
 5. Pada tab **General / Services**:
    - Atur **Domain** (misal `https://osiris.domainanda.com`) pada service **`osiris-cache`** (port `8080` otomatis terdeteksi via `SERVICE_FQDN_OSIRIS_CACHE_8080`).
    - Biarkan `osiris` dan `osiris-intel` **tanpa domain publik** (hanya internal).
