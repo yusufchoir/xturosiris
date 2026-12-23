@@ -1,0 +1,29 @@
+# Dependencies & build artifacts
+node_modules
+intel/node_modules
+.next
+out
+.cache
+
+# Git & OS files
+.git
+.gitignore
+.DS_Store
+Thumbs.db
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Non-runtime / scratch / docs
+docs
+scratch
+runs
+engine
+nginx
+intel
+*.md
+*.diff
+deploy.sh
+docker-compose*.yml

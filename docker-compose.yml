@@ -1,0 +1,101 @@
+services:
+  osiris-cache:
+    build:
+      context: ./nginx
+      dockerfile: Dockerfile
+    expose:
+      - "8080"
+    environment:
+      - SERVICE_FQDN_OSIRIS_CACHE_8080
+    volumes:
+      - nginx-cache:/var/cache/nginx
+    depends_on:
+      osiris:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/api/health >/dev/null || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    restart: unless-stopped
+
+  osiris:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    expose:
+      - "3000"
+    environment:
+      - NODE_ENV=production
+      - NODE_OPTIONS=--dns-result-order=ipv4first
+      - UV_THREADPOOL_SIZE=${UV_THREADPOOL_SIZE:-64}
+      - PORT=3000
+      - HOSTNAME=0.0.0.0
+      - INTEL_URL=${INTEL_URL:-http://osiris-intel:4000}
+      # Optional API keys & integrations (all core feeds work keyless)
+      - SCANNER_URL=${SCANNER_URL:-}
+      - SCANNER_KEY=${SCANNER_KEY:-}
+      - FIRMS_API_KEY=${FIRMS_API_KEY:-}
+      - AIS_API_KEY=${AIS_API_KEY:-}
+      - OPENSKY_CLIENT_ID=${OPENSKY_CLIENT_ID:-}
+      - OPENSKY_CLIENT_SECRET=${OPENSKY_CLIENT_SECRET:-}
+      - N2YO_API_KEY=${N2YO_API_KEY:-}
+      - CLOUDFLARE_API_TOKEN=${CLOUDFLARE_API_TOKEN:-}
+      - SHODAN_API_KEY=${SHODAN_API_KEY:-}
+      - ETHERSCAN_API_KEY=${ETHERSCAN_API_KEY:-}
+      - HELIUS_API_KEY=${HELIUS_API_KEY:-}
+      - OSIRIS_TELEGRAM_CHANNELS=${OSIRIS_TELEGRAM_CHANNELS:-}
+      - OSIRIS_GEOCODER_URL=${OSIRIS_GEOCODER_URL:-}
+      - SHARED_SEARCH_URL=${SHARED_SEARCH_URL:-}
+      - BASEMAP_URL=${BASEMAP_URL:-}
+      - BASEMAP_TILESET=${BASEMAP_TILESET:-}
+      - OI_PUBLIC_ORIGIN=${OI_PUBLIC_ORIGIN:-}
+      - OI_MCP_ORIGINS=${OI_MCP_ORIGINS:-}
+      - OI_DISABLED=${OI_DISABLED:-}
+      - SDK_INGEST_KEY=${SDK_INGEST_KEY:-}
+      - UMAMI_URL=${UMAMI_URL:-}
+      - UMAMI_WEBSITE_ID=${UMAMI_WEBSITE_ID:-}
+      # Optional Live Transit keys
+      - TRANSIT_WMATA_KEY=${TRANSIT_WMATA_KEY:-}
+      - TRANSIT_511_KEY=${TRANSIT_511_KEY:-}
+      - TRANSIT_TRIMET_KEY=${TRANSIT_TRIMET_KEY:-}
+      - TRANSIT_TRANSLINK_KEY=${TRANSIT_TRANSLINK_KEY:-}
+      - TRANSIT_STM_KEY=${TRANSIT_STM_KEY:-}
+      - TRANSIT_NTA_KEY=${TRANSIT_NTA_KEY:-}
+      - TRANSIT_TRAFIKLAB_KEY=${TRANSIT_TRAFIKLAB_KEY:-}
+      - TRANSIT_TFNSW_KEY=${TRANSIT_TFNSW_KEY:-}
+      - TRANSIT_METLINK_KEY=${TRANSIT_METLINK_KEY:-}
+      - TRANSIT_AT_KEY=${TRANSIT_AT_KEY:-}
+    volumes:
+      - osiris-app-cache:/app/.cache
+    depends_on:
+      osiris-intel:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3000/api/health >/dev/null || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    restart: unless-stopped
+
+  osiris-intel:
+    build:
+      context: ./intel
+      dockerfile: Dockerfile
+    expose:
+      - "4000"
+    environment:
+      - INTEL_PORT=4000
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:4000/health >/dev/null || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    restart: unless-stopped
+
+volumes:
+  nginx-cache:
+  osiris-app-cache:
