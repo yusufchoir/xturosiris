@@ -92,8 +92,8 @@ export default function MarketChart({ symbol, name, onClose, large = false }: Ma
       rightPriceScale: { borderColor: AXIS, scaleMargins: { top: 0.1, bottom: 0.26 } },
       timeScale: { borderColor: AXIS, secondsVisible: false },
       crosshair: {
-        vertLine: { color: `rgba(${themeColor('--gold-rgb', '212, 175, 55')}, 0.4)`, labelBackgroundColor: themeColor('--gold-primary', '#D4AF37') },
-        horzLine: { color: `rgba(${themeColor('--gold-rgb', '212, 175, 55')}, 0.4)`, labelBackgroundColor: themeColor('--gold-primary', '#D4AF37') },
+        vertLine: { color: `rgba(${themeColor('--gold-rgb', '99, 102, 241')}, 0.4)`, labelBackgroundColor: themeColor('--gold-primary', '#6366F1') },
+        horzLine: { color: `rgba(${themeColor('--gold-rgb', '99, 102, 241')}, 0.4)`, labelBackgroundColor: themeColor('--gold-primary', '#6366F1') },
       },
       handleScale: { axisPressedMouseMove: false },
     });
